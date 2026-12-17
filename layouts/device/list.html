@@ -1,35 +1,42 @@
 {{ define "main" }}
+<div class="doc wrap">
 {{ if .Params.codename }}
-  {{/* Device page: content/device/<codename>/_index.md */}}
-  <div class="crumbs"><a href="{{ "device/" | relURL }}">Devices</a> › {{ .Params.codename }}</div>
-  <h1>{{ .Title }}{{ with .Params.status }}<span class="badge">{{ . }}</span>{{ end }}</h1>
-  <dl class="specs">
-    <dt>Codename</dt><dd><code>{{ .Params.codename }}</code></dd>
-    <dt>SoC</dt><dd>{{ .Params.soc }}</dd>
-    {{ with .Params.maintainer }}<dt>Maintainer</dt><dd>{{ if $.Params.maintainer_url }}<a href="{{ $.Params.maintainer_url }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</dd>{{ end }}
-    {{ with .Params.kernel_source }}<dt>Kernel</dt><dd><a href="{{ . }}">Source code</a></dd>{{ end }}
-  </dl>
-  <div class="buttons">
-    <a class="btn main" href="{{ site.Params.sourceforge }}/files/{{ .Params.sourceforge_folder }}/">Download</a>
+  {{/* Device page: content/device/<codename>/_index.md. Only the data-pagefind-body part is searchable. */}}
+  <p class="crumbs"><a href="{{ "device/" | relURL }}">All devices</a></p>
+  {{ $keywords := delimit (.Params.keywords | default slice) " " }}
+  <div data-pagefind-body>
+    <h1 data-pagefind-meta="title" data-keywords="{{ $keywords }}" data-pagefind-index-attrs="data-keywords">{{ .Title }}</h1>
+    <span hidden data-pagefind-ignore data-pagefind-meta="keywords">{{ $keywords }}</span>
+    <dl class="specs">
+      <dt data-pagefind-ignore>Codename</dt><dd><code data-pagefind-meta="codename">{{ .Params.codename }}</code></dd>
+      <dt data-pagefind-ignore>Chip</dt><dd data-pagefind-meta="chip">{{ .Params.soc }}</dd>
+      {{ with .Params.status }}<dt data-pagefind-ignore>Builds</dt><dd data-pagefind-ignore>{{ . }}</dd>{{ end }}
+      {{ with .Params.maintainer }}<dt data-pagefind-ignore>Maintainer</dt><dd data-pagefind-ignore>{{ if $.Params.maintainer_url }}<a href="{{ $.Params.maintainer_url }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</dd>{{ end }}
+      {{ with .Params.kernel_source }}<dt data-pagefind-ignore>Kernel</dt><dd data-pagefind-ignore><a href="{{ . }}">Source code</a></dd>{{ end }}
+    </dl>
   </div>
   <div class="content">{{ .Content }}</div>
   {{ $device := . }}
-  {{ $versions := sort .RegularPages "Weight" "desc" }}
-  {{ range $i, $v := $versions }}
-    {{ if eq $i 0 }}<h2>Latest</h2>{{ else if eq $i 1 }}<h2 id="older">Older versions</h2>{{ end }}
-    <div class="card device">
-      <h3><a href="{{ $v.RelPermalink }}">nasgorOS {{ $v.Title }}</a></h3>
-      <div class="meta">Android {{ $v.Params.android }}</div>
-      <div class="buttons">
-        <a class="btn" href="{{ partial "sourceforge-url.html" (dict "device" $device "version" $v.Title) }}">ROM {{ $v.Title }}</a>
-        <a class="btn" href="{{ partial "sourceforge-url.html" (dict "device" $device "version" $v.Title "sub" "recovery/") }}">Recovery</a>
-        <a class="btn" href="{{ $v.RelPermalink }}">Install guide</a>
-      </div>
-    </div>
-  {{ end }}
+  <section class="section">
+    <h2>Downloads</h2>
+    <ul class="rows">
+    {{ range sort .RegularPages "Weight" "desc" }}
+      <li>
+        <div><h3><a href="{{ .RelPermalink }}">nasgorOS {{ .Title }}</a></h3><p>Android {{ .Params.android }}</p></div>
+        <div class="actions">
+          <a class="button" href="{{ partial "sourceforge-url.html" (dict "device" $device "version" .Title) }}">Download ROM</a>
+          <a class="button border" href="{{ partial "sourceforge-url.html" (dict "device" $device "version" .Title "sub" "recovery/") }}">Recovery</a>
+          <a class="button border" href="{{ .RelPermalink }}">Install guide</a>
+        </div>
+      </li>
+    {{ end }}
+    </ul>
+  </section>
 {{ else }}
   {{/* All devices: content/device/_index.md */}}
-  <h1>Devices</h1>
-  {{ range .Sections.ByWeight }}{{ partial "device-card.html" . }}{{ end }}
+  <h1>Supported devices</h1>
+  {{ partial "search.html" . }}
+  <ul class="rows">{{ range .Sections.ByWeight }}{{ partial "device-row.html" . }}{{ end }}</ul>
 {{ end }}
+</div>
 {{ end }}

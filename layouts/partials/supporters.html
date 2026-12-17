@@ -1,14 +1,13 @@
 {{ with site.Params.supporters }}
-<section class="support">
+<section class="support wrap">
   <h2>Supported by</h2>
-  <div class="supporters">
+  <ul>
     {{ range . }}
-      {{ $inner := printf "%s<span class=\"name\">%s</span>%s"
-           (cond (isset . "logo") (printf "<img src=\"%s\" alt=\"\" width=\"56\" height=\"56\">" (relURL .logo)) (printf "<span class=\"mono\">%s</span>" (substr .name 0 1)))
-           .name
-           (cond (isset . "note") (printf "<span class=\"note\">%s</span>" .note) "") }}
-      {{ if .url }}<a class="supporter" href="{{ .url }}">{{ $inner | safeHTML }}</a>{{ else }}<div class="supporter">{{ $inner | safeHTML }}</div>{{ end }}
+    <li>{{ if .url }}<a href="{{ .url }}">{{ else }}<div>{{ end }}
+      {{ if .logo }}<img src="{{ .logo | relURL }}" alt="" width="56" height="56" loading="lazy">{{ else }}<span class="mono" aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
+      <span><strong>{{ .name }}</strong>{{ with .note }}<small>{{ . }}</small>{{ end }}</span>
+    {{ if .url }}</a>{{ else }}</div>{{ end }}</li>
     {{ end }}
-  </div>
+  </ul>
 </section>
 {{ end }}

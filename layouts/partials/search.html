@@ -1,0 +1,9 @@
+{{/* Device search. Pagefind indexes the device pages after the Hugo build (see README). */}}
+<form class="search" id="search" role="search" action="{{ "device/" | relURL }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}">
+  <div class="field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 20-4.6-4.6M17 10.500a6.500 6.500 0 1 1-13 0 6.500 6.500 0 0 1 13 0Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+    <input type="search" name="q" aria-label="Search your phone by name or codename" placeholder="Phone name or codename" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </div>
+  <div class="results" hidden></div>
+  <p class="sr status" role="status"></p>
+</form>

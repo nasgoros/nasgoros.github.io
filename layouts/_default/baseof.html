@@ -3,32 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ with .Params.android }}{{ $.Parent.Title }} {{ end }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ site.Params.description }}">
 <meta property="og:title" content="{{ site.Title }}">
 <meta property="og:description" content="{{ site.Params.description }}">
 <meta property="og:image" content="{{ "images/logo.png" | absURL }}">
 <link rel="icon" type="image/png" href="{{ "images/logo.png" | relURL }}">
-<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+<link rel="preload" href="{{ "fonts/plus-jakarta-sans.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{/* One stylesheet: BeerCSS in a cascade layer, then the nasgorOS theme, which always wins. */}}
+{{ $beer := resources.Get "vendor/beercss/beer.min.css" }}
+{{ $theme := resources.Get "css/site.css" | minify }}
+{{ $css := printf "@layer beer{%s}\n%s" $beer.Content $theme.Content | resources.FromString "css/nasgoros.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
 </head>
-<body>
-<div class="wrap">
-  {{ partial "header.html" . }}
-  <main>{{ block "main" . }}{{ end }}</main>
-  {{ partial "footer.html" . }}
-</div>
-<script>
-  (function () {
-    var root = document.documentElement;
-    try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
-    document.getElementById("theme").addEventListener("click", function () {
-      var current = root.getAttribute("data-theme") ||
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      var next = current === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
-  })();
-</script>
+<body{{ if .IsHome }} class="home"{{ end }}>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.body.classList.add(t)}catch(e){}</script>
+{{ partial "header.html" . }}
+<main>{{ block "main" . }}{{ end }}</main>
+{{ partial "footer.html" . }}
+{{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
 </body>
 </html>

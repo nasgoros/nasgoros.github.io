@@ -1,9 +1,18 @@
 {{ define "main" }}
-<h2>Download</h2>
-{{ with site.GetPage "/device" }}
-  {{ range .Sections.ByWeight }}{{ partial "device-card.html" . }}{{ end }}
-{{ end }}
-<p class="muted">All files: <a href="{{ site.Params.sourceforge }}/files/">SourceForge</a>.
-  SourceForge shows the SHA1/MD5 of every file.</p>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Is your phone on the menu?</h1>
+      <p>nasgorOS is a clean Android ROM built for speed and stability. Search your phone to get the download and the install guide.</p>
+      {{ partial "search.html" . }}
+    </div>
+    <img class="plate" src="{{ "images/plate.webp" | relURL }}" alt="" width="900" height="536" fetchpriority="high">
+  </div>
+</section>
+<section class="section wrap">
+  <h2>Supported devices</h2>
+  {{ with site.GetPage "/device" }}<ul class="rows">{{ range .Sections.ByWeight }}{{ partial "device-row.html" . }}{{ end }}</ul>{{ end }}
+  <p class="note">Every build is on <a href="{{ site.Params.sourceforge }}/files/">SourceForge</a>, which also shows the SHA1 and MD5 of each file.</p>
+</section>
 {{ partial "supporters.html" . }}
 {{ end }}

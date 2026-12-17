@@ -9,6 +9,8 @@ maintainer_url: "https://github.com/wahyu6070"
 # Folder name on SourceForge: files/<sourceforge_folder>/<version>/
 sourceforge_folder: "merlin"
 kernel_source: "https://github.com/nasgoros/android_kernel_xiaomi_mt6768"
+# Extra words for the device search: variants, model numbers, names without spaces
+keywords: ["merlin", "merlin_eea", "merlinnfc", "redminote9", "note9"]
 weight: 10
 ---
 

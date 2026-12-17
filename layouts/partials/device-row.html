@@ -1,0 +1,13 @@
+{{- /* Row for a device section page (content/device/<codename>/_index.md). */ -}}
+{{ $latest := index (sort .RegularPages "Weight" "desc") 0 }}
+<li>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p><code>{{ .Params.codename }}</code> {{ .Params.soc }}{{ with $latest }}, Android {{ .Params.android }}{{ end }}</p>
+  </div>
+  <div class="actions">
+    {{/* Download opens the device folder on SourceForge, which lists every Android version. */}}
+    <a class="button" href="{{ site.Params.sourceforge }}/files/{{ .Params.sourceforge_folder }}/">Download<span class="sr"> for {{ .Title }}</span></a>
+    {{ with $latest }}<a class="button border" href="{{ .RelPermalink }}">Install guide<span class="sr"> for {{ $.Title }}</span></a>{{ end }}
+  </div>
+</li>

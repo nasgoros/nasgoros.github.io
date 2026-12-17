@@ -9,6 +9,8 @@ maintainer_url: "https://github.com/wahyu6070"
 # Folder name on SourceForge: files/<sourceforge_folder>/<version>/
 sourceforge_folder: "surya"
 kernel_source: "https://github.com/nasgoros/android_kernel_xiaomi_surya"
+# Extra words for the device search: variants, model numbers, names without spaces
+keywords: ["karna", "pocox3", "pocox3nfc", "x3nfc", "xiaomi", "M2007J20CG", "M2007J20CI"]
 weight: 5
 ---
 

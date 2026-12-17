@@ -1,14 +1,18 @@
 {{ define "main" }}
 {{/* Version page: content/device/<codename>/<version>.md */}}
 {{ $device := .Parent }}
-<div class="crumbs"><a href="{{ "device/" | relURL }}">Devices</a> ›
-  <a href="{{ $device.RelPermalink }}">{{ $device.Params.codename }}</a> › {{ .Title }}</div>
-<h1>{{ $device.Title }} · nasgorOS {{ .Title }}</h1>
-<div class="meta"><code>{{ $device.Params.codename }}</code> · {{ $device.Params.soc }} · Android {{ .Params.android }}</div>
-<div class="buttons">
-  <a class="btn main" href="{{ partial "sourceforge-url.html" (dict "device" $device "version" .Title) }}">Download ROM</a>
-  <a class="btn" href="{{ partial "sourceforge-url.html" (dict "device" $device "version" .Title "sub" "recovery/") }}">Recovery</a>
-  {{ with $device.Params.kernel_source }}<a class="btn" href="{{ . }}">Kernel source</a>{{ end }}
+<div class="doc wrap">
+  <p class="crumbs"><a href="{{ $device.RelPermalink }}">{{ $device.Title }}</a></p>
+  <h1>Install nasgorOS {{ .Title }} on {{ $device.Title }}</h1>
+  <dl class="specs">
+    <dt>Codename</dt><dd><code>{{ $device.Params.codename }}</code></dd>
+    <dt>Android</dt><dd>{{ .Params.android }}</dd>
+  </dl>
+  <div class="actions">
+    <a class="button" href="{{ partial "sourceforge-url.html" (dict "device" $device "version" .Title) }}">Download ROM</a>
+    <a class="button border" href="{{ partial "sourceforge-url.html" (dict "device" $device "version" .Title "sub" "recovery/") }}">Recovery</a>
+    {{ with $device.Params.kernel_source }}<a class="button border" href="{{ . }}">Kernel source</a>{{ end }}
+  </div>
+  <div class="content">{{ .Content }}</div>
 </div>
-<div class="content">{{ .Content }}</div>
 {{ end }}

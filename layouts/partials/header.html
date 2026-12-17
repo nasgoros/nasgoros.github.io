@@ -1,11 +1,10 @@
-<header>
-  <a class="brand" href="{{ "/" | relURL }}">
-    <img src="{{ "images/logo.png" | relURL }}" alt="" width="44" height="44">
-    <strong>nasgor<b>OS</b></strong>
-  </a>
-  <nav>
+<header class="site-header">
+  <nav class="wrap">
+    <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "images/mark.webp" | relURL }}" alt="" width="112" height="67">nasgorOS</a>
     <a href="{{ "device/" | relURL }}">Devices</a>
-    <a href="{{ site.Params.github }}">GitHub</a>
-    <button class="theme" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+    <a href="{{ site.Params.telegram }}">Telegram</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
   </nav>
 </header>
